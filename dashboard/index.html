@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSync Automation Hub</title>
+  <link rel="stylesheet" href="/dashboard/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    
+
+    <div id="modal-overlay" class="modal-overlay">
+      <div class="modal-box">
+        <div id="modal-icon" class="modal-icon">ℹ️</div>
+        <h3 id="modal-title">System Message</h3>
+        <p id="modal-body">Message details appear here...</p>
+        <button id="modal-close-btn" class="btn btn-primary">Close</button>
+      </div>
+    </div>
+
+
+    <header class="navbar">
+      <div class="logo">
+        <span class="icon">🍍</span>
+        <h1>AgriSync <span>Automation Hub</span></h1>
+      </div>
+      <div class="header-actions">
+        <!-- PDF Button (Starts Disabled) -->
+        <button id="view-pdf-btn" class="btn btn-secondary" disabled title="Run pipeline to generate PDF report">
+          📄 View Generated PDF
+        </button>
+        <button id="run-pipeline-btn" class="btn btn-primary">
+          <span class="btn-icon">⚙️</span> Run Automation Pipeline
+        </button>
+      </div>
+    </header>
+
+
+    <section class="health-banner">
+      <div class="banner-header">
+        <h2>System Diagnostics Monitor</h2>
+        <span class="live-indicator"><span class="live-dot"></span> Live (Polling 10s)</span>
+      </div>
+      <div class="metric-grid">
+        <div class="metric-card" id="cpu-card">
+          <span class="metric-title">CPU Usage</span>
+          <span class="metric-value" id="cpu-val">--%</span>
+          <span class="badge" id="cpu-badge">Checking...</span>
+        </div>
+        <div class="metric-card" id="disk-card">
+          <span class="metric-title">Available Disk Space</span>
+          <span class="metric-value" id="disk-val">--%</span>
+          <span class="badge" id="disk-badge">Checking...</span>
+        </div>
+        <div class="metric-card" id="mem-card">
+          <span class="metric-title">Available Memory</span>
+          <span class="metric-value" id="mem-val">-- MB</span>
+          <span class="badge" id="mem-badge">Checking...</span>
+        </div>
+        <div class="metric-card" id="host-card">
+          <span class="metric-title">Localhost Resolution</span>
+          <span class="metric-value" id="host-val">127.0.0.1</span>
+          <span class="badge" id="host-badge">Checking...</span>
+        </div>
+      </div>
+    </section>
+
+
+    <main class="main-grid">
+      
+
+      <section class="panel upload-panel">
+        <h2>Supplier Data Ingestion</h2>
+        <p class="subtitle">Drag & drop raw supplier files (.TIF / .TXT) to stage for processing.</p>
+        
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-icon">📁</div>
+          <p id="drop-text">Drag files here or <strong>browse</strong></p>
+          <input type="file" id="file-input" multiple accept=".tif,.tiff,.txt,.jpg,.png" hidden>
+        </div>
+
+        <div id="file-list-container" class="file-list-container" style="display: none;">
+          <h3>Staged Files (<span id="staged-count">0</span>)</h3>
+          <ul class="file-list" id="uploaded-files-list"></ul>
+        </div>
+      </section>
+
+      <!-- Right: Live Catalog View -->
+      <section class="panel catalog-panel">
+        <div class="panel-header">
+          <h2>Live Product Catalog</h2>
+          <button id="refresh-catalog-btn" class="btn btn-secondary">🔄 Refresh</button>
+        </div>
+        <div class="catalog-grid" id="catalog-grid">
+          <p class="empty-state">No products uploaded yet. Run the pipeline to populate.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/dashboard/main.js"></script>
+</body>
+</html>
